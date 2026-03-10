@@ -1,7 +1,7 @@
 use std::time::{SystemTime, UNIX_EPOCH};
 
 #[derive(Debug, Clone, Copy, Default)]
-#[repr(C, packed)]
+#[repr(C)]
 pub struct BitmaskState {
     pub bits:         u16,
     pub dna_slot:     u8,
