@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-suite:
+    name: Python Stress Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run xdp_stress_suite
+        run: python3 test/xdp_stress_suite.py
+
+  rust-check:
+    name: Rust Build + Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: '1.83'
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: daemon
+      - name: cargo check
+        run: cd daemon && cargo check
+      - name: cargo test
+        run: cd daemon && cargo test -- --nocapture

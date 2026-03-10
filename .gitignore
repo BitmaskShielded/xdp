@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.env
+kernel/*.o
+kernel/*.ll
+/sys/
+target/
+.DS_Store
+Thumbs.db
+*.log
